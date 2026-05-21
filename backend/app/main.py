@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import engine, Base, SessionLocal
 from app import models, auth
-from app.routers import auth as auth_router, complaints as complaints_router, chatbot as chatbot_router, analytics as analytics_router
+from app.routes import auth as auth_router, complaints as complaints_router, chatbot as chatbot_router, analytics as analytics_router
 from app.websocket import manager
 
 # Create database tables automatically
@@ -179,13 +179,24 @@ seed_database()
 app = FastAPI(title="ROADWATCH 2.0 Backend", description="AI Powered Smart Road Monitoring & Incident Management Platform")
 
 # CORS middleware config
+allowed_origins_raw = settings.ALLOWED_ORIGINS
+if allowed_origins_raw == "*":
+    allowed_origins = ["*"]
+else:
+    allowed_origins = [origin.strip() for origin in allowed_origins_raw.split(",") if origin.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For local development, allow React frontend to connect
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Health check endpoint for Render
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
 
 # Include Routers
 app.include_router(auth_router.router, prefix="/api")
