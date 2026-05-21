@@ -1,0 +1,38 @@
+/* Styles for IncidentManagement page */
+
+/* Fixed height for the incident report container (already set via inline style). */
+/* Custom scrollbar styling */
+.custom-scrollbar {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* WebKit scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 4px;
+  border: 2px solid var(--scroll-track);
+}
+
+/* Define CSS variables for light/dark themes */
+:root {
+  --scroll-track: #f0f0f0;
+  --scroll-thumb: #c0c0c0;
+}
+[data-theme='dark'] {
+  --scroll-track: #2b2b2b;
+  --scroll-thumb: #555555;
+}
+
+/* Optional smooth scrolling */
+.custom-scrollbar {
+  scroll-behavior: smooth;
+}
